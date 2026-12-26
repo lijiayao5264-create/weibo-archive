@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "微博留档工具",
+  "version": "2.1.0",
+  "minimum_chrome_version": "110",
+  "description": "逐个读取你指定的微博主页，把可见的正文、图片和视频按账号保存到本地，支持离线查看与续传。",
+  "action": {
+    "default_title": "微博留档工具"
+  },
+  "background": {
+    "service_worker": "open.js"
+  },
+  "options_page": "index.html",
+  "permissions": [
+    "declarativeNetRequestWithHostAccess",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://weibo.com/*",
+    "https://www.weibo.com/*",
+    "https://*.sinaimg.cn/*",
+    "https://*.sinaimg.com/*",
+    "https://*.weibocdn.com/*",
+    "https://*.weibocdn.cn/*",
+    "https://*.weibo.cn/*"
+  ]
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>微博留档工具</title>
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+<main>
+  <header><strong>微博留档工具 &nbsp; / &nbsp; v2.1.0</strong><a href="https://weibo.com/" target="_blank" rel="noreferrer">打开微博 ↗</a></header>
+  <h1>微博留档工具</h1>
+  <p>先保存每个账号的微博列表，再补长文、图片和视频。每个账号独立存放。</p>
+  <section>
+    <div class="line"><label for="accounts"><b>微博主页链接或数字 UID</b></label><button id="clear">清空输入</button></div>
+    <textarea id="accounts" rows="3" spellcheck="false" placeholder="粘贴带数字 UID 的微博主页链接，或直接输入数字 UID&#10;多个账号请换行"></textarea>
+    <div class="line test"><div id="hint" role="status">每行一个账号，可以同时粘贴多个主页。</div><button id="check" disabled>测试连接</button></div>
+    <div class="folder"><button id="pick">选择保存文件夹</button><span id="where">多个账号选择同一个上级文件夹</span></div>
+    <div class="choices">
+      <label><input type="checkbox" checked disabled>正文和转发</label>
+      <label><input type="checkbox" id="images" checked>图片</label>
+      <label><input type="checkbox" id="videos" checked>视频</label>
+    </div>
+    <div class="bar"><button id="go" class="primary" disabled>开始 / 继续</button><button id="pause" disabled>暂停</button>
+    <button id="rescan" disabled>从第一页重扫</button><button id="repair" disabled>只补缺失项</button></div>
+  </section>
+  <section id="dashboard">
+    <div class="line"><h2>账号进度</h2><span id="totals"></span></div>
+    <div id="jobs"></div>
+    <div id="status" role="status">填入主页后可先测试连接。测试只读第一页，无需选择文件夹。</div>
+  </section>
+  <aside>
+    <h2>保存与续传</h2>
+    <p>用当前 Chrome 登录的微博账号读取可见内容。运行时会打开对应的主页标签页，请保留这些页面，避免电脑休眠。</p>
+    <p>每个账号的 <b>微博-UID</b> 文件夹下都有「打开留档.html」和「核对清单.txt」。需要续传时选择原来的保存位置。</p>
+    <p>暂停后选同一个保存位置即可继续。首次只存文字时，之后勾选图片和视频，点击「只补缺失项」。</p>
+  </aside>
+</main>
+<script src="core.js"></script><script src="style.js"></script><script src="viewer.js"></script>
+<script src="storage.js"></script><script src="archive.js"></script><script src="queue.js"></script><script src="profile.js"></script><script src="main.js"></script>
+</body></html>
